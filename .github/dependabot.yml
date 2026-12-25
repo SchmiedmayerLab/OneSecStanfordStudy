@@ -16,7 +16,18 @@ updates:
     directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: "weekly-dependencies"
+    cooldown:
+      default-days: 7
+      exclude: ["SchmiedmayerLab/*"]
   - package-ecosystem: "swift"
     directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: "weekly-dependencies"
+    cooldown:
+      default-days: 7
+    ignore:
+      # This package supports iOS 15 and pins the 0.3.0-apple15-beta releases of Grove.
+      # The 0.3.0-beta and later releases need iOS 18. Raise this bound together with the pin
+      # once Grove publishes apple15 releases for a later version.
+      - dependency-name: "github.com/schmiedmayerlab/grove"
+        versions: [">= 0.3.0-beta"]
